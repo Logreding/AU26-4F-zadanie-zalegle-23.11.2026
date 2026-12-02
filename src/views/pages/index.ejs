@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA tasks v2.0.0.0</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <main>
+        <% if (tasks.length === 0) { %>
+            <p>Brak zadań do wyświetlenia</p>
+        <% } else { %>
+            <div class="tasks">
+                <% tasks.forEach(task => { %>
+                    <div class="task" onclick=<%= "editTask(" + task.id + ") "%> >
+                        <h2><%= task.title %></h2><br>
+                        <p><%= task.description %></p><br>
+                        <p style=<% 
+                        switch (task.status) {
+                            case "do zrobienia":
+                                %>"color: red"<%
+                                break;
+                            case "w toku":
+                                %>"color: orange"<%
+                                break;
+                            case "zakończone":
+                                %>"color: green"<%
+                            default:
+                                %>""<%
+                                break;
+                        } %> > <%= task.status %></h3><br>
+                        <a href="/delete/<%= task.id %>">usuń zadanie</a><br>
+                        <a href="/edit/<%= task.id %>">edytuj zadanie</a><br>
+                    </div>
+                    <hr>
+                <% }) %>
+            </div>
+            <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

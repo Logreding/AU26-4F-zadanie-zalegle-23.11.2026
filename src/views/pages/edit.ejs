@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA tasks v2.0.0.0</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+    <h2>Edytowanie zadania nr <%= id %></h2>
+
+    <% var task;
+        tasks.forEach(taskPos => {
+            if (taskPos.id == id ) {
+                task = taskPos;
+            }
+        }); %>
+    <main>
+        <form action="/edit/<%= id %>" method="post">
+            <fieldset>
+                <legend>Edytuj zadanie</legend>
+
+                <label for="title">Tytuł:</label>
+                <input type="text" id="title" name="title" value="<%= task.title; %>" required>
+                <br>
+
+                <label for="description">Treść:</label>
+                <textarea name="description" id="description" required><%= task.description; %></textarea>
+                <br>
+
+                <input type="radio" name="status" id="status_toDo" value="do zrobienia" <% if (task.status == "do zrobienia") { %> checked <% } %>> <label for="status_toDo" style="color:red">do zrobienia</label>
+                <input type="radio" name="status" id="status_inProcess" value="w toku" <% if (task.status == "w toku") { %> checked <% } %>><label for="status_inProcess" style="color:orange">w toku</label>
+                <input type="radio" name="status" id="status_done" value="zakończone" <% if (task.status == "zakończone") { %> checked <% } %>><label for="status_done" style="color:green">zakończone</label>
+                <button type="submit">Edytuj notatkę</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>
