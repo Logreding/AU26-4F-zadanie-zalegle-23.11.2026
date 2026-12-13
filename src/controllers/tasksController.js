@@ -1,66 +1,35 @@
 const tasksModel = require('../models/tasksModel');
 
-function index(req,res) {
-    tasksModel.getAllTasks((error, tasks) => {
-        if (error) {
-            return res.status(500).send(
-                'Error retrieving tasks' + error
-            );
-        }
-        res.render("pages/index", {tasks});
-    });
+async function index(req,res) {
+    const tasks = await tasksModel.getAllTasks();
+    res.render('pages/index', { tasks });
 }
 
 function newForm(req,res) {
     res.render("pages/new");
 }
 
-function add(req,res) {
+async function add(req,res) {
     const {title, description} = req.body;
-    tasksModel.addTask(title, description, (error) => {
-        if (error) {
-            return res.status(500).send(
-                'Error adding task: ' + error
-            );
-        }
-        res.status(300).redirect("/");
-    });
+    await tasksModel.addTask(title, description);
+    res.redirect('/');
 }
 
-function deleteTask(req,res) {
+async function deleteTask(req,res) {
     const id = req.params.id;
-    tasksModel.deleteTask(id, (error) => {
-        if (error) {
-            return res.status(500).send(
-                'Error deleting task: ' + error
-            );
-        }
-        res.status(300).redirect("/");
-    });
+    await tasksModel.deleteTask(id);
+    res.redirect('/');
 }
 
-function editForm(req, res){
-    tasksModel.getAllTasks((error, tasks) => {
-        if (error) {
-            return res.status(500).send(
-                'Error retrieving tasks' + error
-            );
-        }
-        res.render("pages/edit", { id: req.params.id, tasks: tasks});
-    });
+async function editForm(req, res){
+    const task = await tasksModel.getTaskById(req.params.id);
+    res.render('pages/edit', { task });
 }
 
-function edit(req, res) {
+async function edit(req, res) {
     const {title, description, status} = req.body;
-    const id = req.params.id;
-    tasksModel.editTask(id, title, description, status, (error) => {
-        if (error) {
-            return res.status(500).send(
-                'Error editing task: ' + error
-            );
-        }
-        res.status(300).redirect("/");
-    });
+    await tasksModel.editTask(req.params.id, title, description, status);
+    res.redirect('/');
 }
 
 module.exports = {index, newForm, add, deleteTask, editForm, edit}

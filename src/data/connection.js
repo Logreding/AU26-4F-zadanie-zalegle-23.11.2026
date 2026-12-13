@@ -1,19 +1,19 @@
-const mysql = require('mysql');
+const { MongoClient } = require('mongodb');
 
-const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: 'root',
-    database: 'notes_app',
-    port: 3306
-});
-
-db.connect((err) => {
-    if (err) {
-        console.error('Error connecting to the database:', err);
-        return;
+const uri = 'mongodb://localhost:27017';
+const client = new MongoClient(uri);
+let db;
+async function connectDB() {
+    try {
+        await client.connect();
+        db = await client.db('notes');
+        console.log('Połączono z MongoDB');
+    } catch (err) {
+        console.error('Błąd połączenia z MongoDB: ', err);
     }
-    console.log('Connected to the MySQL database.');
-});
-
-module.exports = db;
+}
+function getDB() {
+    if (!db) throw new Error("Baza danych nie jest połączona!");
+    return db;
+}
+module.exports = { connectDB, getDB };

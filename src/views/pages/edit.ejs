@@ -8,16 +8,9 @@
 <body>
     <%- include('../partials/header') %>
 
-    <h2>Edytowanie zadania nr <%= id %></h2>
-
-    <% var task;
-        tasks.forEach(taskPos => {
-            if (taskPos.id == id ) {
-                task = taskPos;
-            }
-        }); %>
+    <h2>Edytowanie zadania nr <%= task._id %></h2>
     <main>
-        <form action="/edit/<%= id %>" method="post">
+        <form action="/edit/<%= task._id %>" method="post">
             <fieldset>
                 <legend>Edytuj zadanie</legend>
 

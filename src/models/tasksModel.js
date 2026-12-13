@@ -1,20 +1,35 @@
-const db = require('../data/connection');
+const { ObjectId } = require('mongodb');
+const { getDB } = require('../data/connection');
 
-function getAllTasks(callback) {
-    db.query('SELECT * FROM tasks', callback);
+async function getAllTasks() {
+    const db = getDB();
+    return await db.collection('tasks')
+    .find().sort({ createdAt: -1}).toArray();
 }
 
-function addTask(title, description, callback) {
-    const query = 'INSERT INTO tasks (title, description, status) VALUES (?, ?, "do zrobienia")';
-    db.query(query, [title, description], callback);
+async function getTaskById(id) {
+    const db = getDB();
+    return await db.collection('tasks')
+    .findOne({ _id: new ObjectId(id)});
 }
 
-function deleteTask(id, callback) {
-    db.query(`DELETE FROM tasks WHERE id=${id}`, callback);
+async function addTask(title, description) {
+    const db = getDB();
+    await db.collection('tasks')
+    .insertOne({ title, description, status: "do zrobienia" });
 }
 
-function editTask (id, title, description, status, callback) {
-    const query = "UPDATE tasks SET title=?, description=?, status=? WHERE id=?";
-    db.query(query, [title, description, status, id], callback);
+async function deleteTask(id) {
+    const db = getDB();
+    await db.collection('tasks')
+    .deleteOne({ _id: new ObjectId(id)});
 }
-module.exports = { getAllTasks, addTask, deleteTask, editTask};
+
+async function editTask (id, title, description, status) {
+    const db = getDB();
+    await db.collection('tasks').updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { title, description, status}}
+    );
+}
+module.exports = { getAllTasks, getTaskById, addTask, deleteTask, editTask};

@@ -14,7 +14,7 @@
         <% } else { %>
             <div class="tasks">
                 <% tasks.forEach(task => { %>
-                    <div class="task" onclick=<%= "editTask(" + task.id + ") "%> >
+                    <div class="task" onclick=<%= "editTask(" + task._id + ") "%> >
                         <h2><%= task.title %></h2><br>
                         <p><%= task.description %></p><br>
                         <p style=<% 
@@ -31,8 +31,8 @@
                                 %>""<%
                                 break;
                         } %> > <%= task.status %></h3><br>
-                        <a href="/delete/<%= task.id %>">usuń zadanie</a><br>
-                        <a href="/edit/<%= task.id %>">edytuj zadanie</a><br>
+                        <a href="/delete/<%= task._id %>">usuń zadanie</a><br>
+                        <a href="/edit/<%= task._id %>">edytuj zadanie</a><br>
                     </div>
                     <hr>
                 <% }) %>
